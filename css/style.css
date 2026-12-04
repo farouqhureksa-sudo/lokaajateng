@@ -1,0 +1,714 @@
+/* ==================================================
+   LOKAJATENG — FOREST & SAND
+   Stylesheet dirapikan: aturan duplikat digabung.
+   ================================================== */
+
+/* 1. DESIGN TOKENS */
+:root {
+    --forest: #14392F;
+    --forest-light: #2D5A49;
+    --cream: #F4F6F1;
+    --sand: #E6E1CF;
+    --gold: #C69B62;
+    --white: #FFFFFF;
+    --text: #20332A;
+    --muted: #777F78;
+    --border: #E1E5DB;
+
+    --radius: 18px;
+    --shadow: 0 15px 45px rgba(23, 63, 53, 0.09);
+}
+
+/* 2. RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto; /* Lenis mengatur smooth scroll */
+}
+
+body {
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+::selection {
+    background: var(--forest);
+    color: var(--white);
+}
+
+/* 3. SCROLL PROGRESS */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+/* 4. HEADER & NAVBAR */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--forest);
+    border-bottom: 1px solid var(--forest-light);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    padding: 18px 8%;
+    background: transparent;
+}
+
+.logo {
+    color: var(--white);
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    position: relative;
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    content: "";
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* 5. HERO */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: min(760px, 90svh);
+    padding: 80px 8%;
+    overflow: hidden;
+    color: var(--white);
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("../assets/images/background4.jpg")
+        center 45% / cover no-repeat;
+    border-radius: 0 0 28px 28px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+.hero .subtitle {
+    margin-bottom: 25px;
+    color: var(--sand);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    margin-bottom: 25px;
+    color: var(--white);
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
+    font-size: clamp(42px, 7vw, 82px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -4px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-content > p {
+    max-width: 520px;
+    margin-bottom: 25px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* Dipakai oleh animasi judul per kata */
+.word {
+    display: inline-block;
+    transform-origin: center bottom;
+    will-change: transform, opacity;
+}
+
+/* 6. BUTTONS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 13px 24px;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    background: var(--gold);
+    color: var(--forest);
+    font-size: 14px;
+    font-weight: 700;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--forest);
+    background: var(--forest);
+    color: var(--white);
+    box-shadow: 0 10px 25px rgba(23, 63, 53, 0.15);
+}
+
+/* 7. DESTINATION SECTION */
+.destinasi {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.destinasi h2,
+.detail-container h1 {
+    color: var(--forest);
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 800;
+    letter-spacing: -1.8px;
+}
+
+.destinasi > p {
+    margin-top: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* 8. DESTINATION GRID & CARDS */
+.wisata-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 45px;
+    text-align: left;
+}
+
+.wisata-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s ease;
+}
+
+.wisata-card:hover {
+    box-shadow: 0 25px 55px rgba(23, 63, 53, 0.14);
+}
+
+.wisata-card img {
+    display: block;
+    width: 100%;
+    height: 245px;
+    border-radius: 0;
+    object-fit: cover;
+    transform-origin: center;
+}
+
+.card-content {
+    padding: 23px;
+}
+
+.kategori {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: var(--sand);
+    color: var(--forest-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.card-content h3 {
+    margin: 15px 0 8px;
+    color: var(--forest);
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.card-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.card-content .btn {
+    margin-top: 18px;
+    padding: 11px 19px;
+}
+
+/* Tombol umum di dalam konten kartu */
+.card-content button {
+    margin-top: 18px;
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--white);
+    color: var(--forest);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.card-content button:hover {
+    background: var(--forest);
+    color: var(--white);
+}
+
+/* Tombol favorit */
+.favorite-btn {
+    margin-left: 8px;
+    padding: 11px 17px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background: var(--white);
+    color: var(--forest);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.favorite-btn:hover {
+    transform: translateY(-2px);
+    background: var(--sand);
+    color: var(--forest);
+}
+
+.favorite-btn.is-saved {
+    border-color: var(--forest);
+    background: var(--forest);
+    color: var(--white);
+}
+
+.favorite-btn.is-saved:hover {
+    border-color: var(--forest-light);
+    background: var(--forest-light);
+}
+
+/* 9. SEARCH & FILTER */
+#search,
+#filter {
+    max-width: 100%;
+    padding: 15px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    background: var(--white);
+    color: var(--forest);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#search {
+    width: min(350px, 100%);
+}
+
+#filter {
+    width: 210px;
+}
+
+#search:focus,
+#filter:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(198, 155, 98, 0.16);
+}
+
+/* 10. DETAIL PAGE */
+.detail-container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 75px 8%;
+}
+
+.detail-image {
+    width: 100%;
+    height: 470px;
+    margin-bottom: 35px;
+    border-radius: 22px;
+    object-fit: cover;
+}
+
+.detail-container h1 {
+    margin: 20px 0;
+}
+
+.detail-container p {
+    margin: 16px 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* 11. FOOTER */
+footer {
+    padding: 35px 8%;
+    background: var(--forest);
+    color: rgba(255, 255, 255, 0.88);
+    text-align: center;
+    font-size: 13px;
+}
+
+/* 12. RESPONSIVE: TABLET */
+@media (max-width: 900px) {
+    .wisata-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+}
+
+/* 13. RESPONSIVE: MOBILE */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 620px;
+        padding: 80px 7%;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .destinasi {
+        padding: 65px 6%;
+    }
+
+    .wisata-container {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .wisata-card img {
+        height: 225px;
+    }
+
+    .detail-container {
+        padding: 45px 6%;
+    }
+
+    .detail-image {
+        height: 280px;
+    }
+
+    #search,
+    #filter {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    .favorite-btn {
+        margin-left: 4px;
+    }
+}
+
+/* 14. ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==================================================
+   LOKAJATENG — UPGRADE UI
+   ================================================== */
+
+/* Header kaca & logo */
+header { background: rgba(20, 57, 47, 0.9); }
+.logo { font-size: 24px; letter-spacing: -0.5px; }
+.logo span { color: var(--gold); font-weight: 600; }
+
+/* Pola kawung (batik) sebagai tekstur halus */
+.hero::before,
+footer::before {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: "";
+    opacity: 0.14;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23C69B62' stroke-width='1'%3E%3Cellipse cx='24' cy='12' rx='6' ry='12'/%3E%3Cellipse cx='24' cy='36' rx='6' ry='12'/%3E%3Cellipse cx='12' cy='24' rx='12' ry='6'/%3E%3Cellipse cx='36' cy='24' rx='12' ry='6'/%3E%3C/g%3E%3C/svg%3E");
+}
+footer { position: relative; overflow: hidden; }
+footer p { position: relative; z-index: 2; }
+
+/* Kartu wisata */
+.wisata-card { border-radius: 24px; }
+.wisata-card img { height: 235px; }
+.card-content h3 { font-size: 21px; letter-spacing: -0.5px; }
+.kategori { background: var(--sand); color: var(--forest); }
+.btn-ghost {
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--forest);
+    cursor: pointer;
+}
+.btn.is-saved { background: var(--forest); color: var(--white); }
+
+/* Toast */
+#toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    z-index: 2000;
+    padding: 12px 22px;
+    border-radius: 50px;
+    background: var(--forest);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    box-shadow: var(--shadow);
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Halaman detail */
+.detail-container { max-width: 1180px; padding: 40px 6% 90px; }
+
+.crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: var(--muted);
+    font-size: 13px;
+}
+.crumbs a { color: var(--forest-light); font-weight: 600; }
+.crumbs a:hover { color: var(--gold); }
+.crumbs b { color: var(--forest); }
+
+.d-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 500px;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--forest);
+}
+.d-hero .detail-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+}
+.d-hero::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(to top, rgba(10, 32, 26, 0.9), rgba(10, 32, 26, 0.1) 65%);
+}
+.d-hero-text { position: relative; z-index: 2; max-width: 720px; padding: 42px; }
+.d-hero-text h1 {
+    margin: 14px 0 10px;
+    color: var(--white);
+    font-size: clamp(36px, 5.5vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -2px;
+}
+.d-hero-text p { margin: 0; color: rgba(255, 255, 255, 0.88); font-size: 17px; }
+
+.d-facts {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin: -36px 28px 48px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--border);
+    box-shadow: var(--shadow);
+}
+.d-facts div { padding: 20px 22px; background: var(--white); }
+.d-facts small { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.d-facts b { display: block; color: var(--forest); font-size: 15px; line-height: 1.45; }
+
+.d-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; }
+.d-main section { margin-bottom: 46px; }
+.d-main h2,
+.d-related h2 {
+    color: var(--forest);
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
+    font-size: 28px;
+    letter-spacing: -1px;
+}
+
+.d-highlights { display: grid; gap: 12px; margin-top: 16px; list-style: none; }
+.d-highlights li {
+    padding: 18px 20px;
+    border-left: 4px solid var(--gold);
+    border-radius: 6px 18px 18px 6px;
+    background: var(--white);
+}
+.d-highlights b { display: block; margin-bottom: 4px; color: var(--forest); }
+.d-highlights span { color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+.d-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin: 18px 0 4px; }
+.d-months span {
+    padding: 10px 0;
+    border-radius: 10px;
+    background: var(--sand);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    opacity: 0.65;
+}
+.d-months span.on { background: var(--forest); color: var(--white); opacity: 1; }
+
+.d-progress { height: 8px; margin: 16px 0 8px; overflow: hidden; border-radius: 8px; background: var(--sand); }
+.d-progress i { display: block; width: 0; height: 100%; background: var(--gold); transition: width 0.4s ease; }
+.d-check { display: grid; gap: 10px; margin-top: 14px; list-style: none; }
+.d-check label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--white);
+    cursor: pointer;
+    line-height: 1.6;
+}
+.d-check input { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--forest); }
+.d-check input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+.d-side { position: sticky; top: 100px; display: grid; gap: 18px; }
+.d-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+.d-card .btn { width: 100%; margin: 0 0 10px; }
+.d-card .btn:last-child { margin-bottom: 0; }
+.d-map { padding: 0; overflow: hidden; }
+.d-map iframe { display: block; width: 100%; height: 280px; border: 0; }
+
+.d-related { margin-top: 70px; }
+.d-related .wisata-container { margin-top: 24px; }
+
+@media (max-width: 900px) {
+    .d-grid { grid-template-columns: 1fr; gap: 10px; }
+    .d-side { position: static; }
+    .d-facts { grid-template-columns: repeat(2, 1fr); margin: -30px 14px 36px; }
+}
+@media (max-width: 600px) {
+    .detail-container { padding: 28px 5% 70px; }
+    .d-hero { min-height: 420px; border-radius: 22px; }
+    .d-hero-text { padding: 26px 22px; }
+    .d-months { grid-template-columns: repeat(6, 1fr); }
+}
